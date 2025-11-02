@@ -13,6 +13,7 @@ import (
 
 // the properties need to be capitalized so that Marshal have access to it
 type todo struct {
+	Id int `json:"id"`
 	Title string `json:"title"`
 	IsCompleted bool `json:"completed"`
 }
@@ -67,7 +68,7 @@ func handleAddTodo() {
 	task, _ := reader.ReadString('\n')
 	
 	// add to list
-	todos = append(todos, todo{ Title: task[:len(task) - 1], IsCompleted: false })
+	todos = append(todos, todo{ Id: len(todos) + 1, Title: task[:len(task) - 1], IsCompleted: false })
 	
 	jsonTodos, _ := json.Marshal(todos)
 	
@@ -78,14 +79,20 @@ func handleAddTodo() {
 }
 
 func handleListTodos() {
+	fmt.Printf("%-4s %-10s %-50s %s\n", "ID", "STATUS", "DESCRIPTION", "CREATED")
 	fmt.Println(loadTodos())
 }
 
 func loadTodos() []todo {
 	data, err := os.ReadFile("todolist.json")
-	err = json.Unmarshal(data, &todos)
 	if err != nil {
-		log.Fatal("Error reading todolist.json:", err)
+		if !os.IsNotExist(err) {
+			log.Fatal("Error reading todolist.json:", err)
+		}
+	}
+
+	if err == nil {
+		json.Unmarshal(data, &todos)
 	}
 
 	return todos
