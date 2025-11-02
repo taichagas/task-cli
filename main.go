@@ -9,6 +9,7 @@ import (
 	"os"
 	"slices"
 	"strconv"
+	"strings"
 )
 
 // the properties need to be capitalized so that Marshal have access to it
@@ -79,8 +80,14 @@ func handleAddTodo() {
 }
 
 func handleListTodos() {
-	fmt.Printf("%-4s %-10s %-50s %s\n", "ID", "STATUS", "DESCRIPTION", "CREATED")
-	fmt.Println(loadTodos())
+	fmt.Printf("\n%-4s %-10s %-50s %s\n", "ID", "STATUS", "DESCRIPTION", "CREATED")
+	fmt.Println(strings.Repeat("-", 90))
+	loadTodos()
+	
+	for _, todo := range todos {
+		fmt.Printf("%-4d %-10v %-50s\n", todo.Id, todo.IsCompleted, todo.Title)
+	}
+	fmt.Println(strings.Repeat("-", 90))
 }
 
 func loadTodos() []todo {

@@ -8,7 +8,7 @@ This project consist of a todo list built in `golang` that works on the terminal
 
 The user is able to:
 
-- [ ] Add item to the list
+- [x] Add item to the list
 - [ ] Visualize all the items on the list
 - [ ] Visualize completed items on the list
 - [ ] Visualize incomplete items on the list
